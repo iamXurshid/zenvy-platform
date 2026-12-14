@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zenvy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zenvy
+      POSTGRES_PASSWORD: zenvy_dev_password
+      POSTGRES_DB: zenvy
+    ports:
+      - "5432:5432"
+    volumes:
+      - zenvy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zenvy -d zenvy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  zenvy_pgdata:
